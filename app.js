@@ -30,12 +30,16 @@ function pokazTabele(uslugi) {
   });
 }
 
-async function wczytajUslugi() {
+async function wczytajUslugi(max = '') {
 
   try {
 
-    const odpowiedz = await fetch('api.php');
+const adres =
+  max === ''
+    ? 'api.php'
+    : 'api.php?max=' + encodeURIComponent(max);
 
+const odpowiedz = await fetch(adres);
     if (!odpowiedz.ok) {
       throw new Error('HTTP ' + odpowiedz.status);
     }
@@ -53,3 +57,22 @@ async function wczytajUslugi() {
 }
 
 wczytajUslugi();
+const poleMax = document.querySelector('#max');
+
+let opoznienie;
+
+if (poleMax) {
+
+  poleMax.addEventListener('input', function () {
+
+    clearTimeout(opoznienie);
+
+    opoznienie = setTimeout(function () {
+
+      wczytajUslugi(poleMax.value.trim());
+
+    }, 300);
+
+  });
+
+}

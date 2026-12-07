@@ -11,11 +11,40 @@ function odpowiedz(int $kod, array $dane): void {
 
 // GET: lista usług z bazy
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-  $uslugi = $pdo->query(
-    'SELECT id, nazwa, cena, popularnosc FROM uslugi ORDER BY cena')->fetchAll();
+
+  $max = null;
+
+  if (
+    isset($_GET['max']) &&
+    ctype_digit($_GET['max'])
+  ) {
+    $max = (int)$_GET['max'];
+  }
+
+  if ($max !== null) {
+
+    $z = $pdo->prepare(
+      'SELECT id, nazwa, cena, popularnosc
+       FROM uslugi
+       WHERE cena <= :max
+       ORDER BY cena'
+    );
+
+    $z->execute(['max' => $max]);
+
+    $uslugi = $z->fetchAll();
+
+  } else {
+
+    $uslugi = $pdo->query(
+      'SELECT id, nazwa, cena, popularnosc
+       FROM uslugi
+       ORDER BY cena'
+    )->fetchAll();
+  }
+
   odpowiedz(200, $uslugi);
 }
-
 // każda inna metoda: 405
 header('Allow: GET');
 odpowiedz(405, ['blad' => 'Metoda niedozwolona.']);
