@@ -45,6 +45,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
   odpowiedz(200, $uslugi);
 }
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    session_start();
+
+    if (empty($_SESSION['uzytkownik'])) {
+        odpowiedz(401, ['blad' => 'Brak logowania']);
+    }
+
+    if (!str_starts_with(
+        $_SERVER['CONTENT_TYPE'] ?? '',
+        'application/json'
+    )) {
+        odpowiedz(415, ['blad' => 'Wymagany JSON']);
+    }
+
+    $dane = json_decode(
+        file_get_contents('php://input'),
+        true
+    );
+
+    $nazwa = trim((string)($dane['nazwa'] ?? ''));
+    $cena = (int)($dane['cena'] ?? 0);
+
+    if ($nazwa === '' || $cena <= 0) {
+        odpowiedz(400, ['blad' => 'Nieprawidłowe dane']);
+    }
+
+    $z = $pdo->prepare(
+        'INSERT INTO uslugi (nazwa, cena)
+         VALUES (:nazwa, :cena)'
+    );
+
+    $z->execute([
+        'nazwa' => $nazwa,
+        'cena' => $cena
+    ]);
+
+    odpowiedz(201, [
+        'nazwa' => $nazwa,
+        'cena' => $cena
+    ]);
+}
 // każda inna metoda: 405
 header('Allow: GET');
 odpowiedz(405, ['blad' => 'Metoda niedozwolona.']);
