@@ -141,12 +141,12 @@ $wysWykres = 10 + count($uslugi) * ($wysSlupek + $odstep);
           <a href="index.php#cennik">Pokaż wszystkie</a>
         <?php endif; ?>
       </form>
-
+<p id="status" role="status"></p>
       <table class="price-table">
         <thead>
           <tr><th>Usługa</th><th class="num">Cena</th></tr>
         </thead>
-        <tbody>
+        <tbody id ="cennik-body">
           <?php foreach ($uslugi as $usluga): ?>
             <tr>
               <td><?= htmlspecialchars($usluga['nazwa']) ?></td>
