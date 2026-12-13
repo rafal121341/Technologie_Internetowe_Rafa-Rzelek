@@ -1,15 +1,39 @@
 <!DOCTYPE html>
+<!--
+  =====================================================================
+  index.html: STATYCZNA wersja strony Szprychy (Lab 1)
+  ---------------------------------------------------------------------
+  Co to jest: czysty HTML i CSS, bez PHP i bazy. Dane (ceny, opinie)
+              są wpisane na stałe w kodzie.
+  Po co:      działa na GitHub Pages, który NIE uruchamia PHP.
+              Wersja z bazą i panelem to index.php.
+  Powiązane:  style.css (wygląd), app.js (menu na telefonie), rower.svg (obrazek).
+  Układ:      header (nazwa + menu), main (2 sekcje), footer (kontakt).
+  =====================================================================
+-->
+<!-- lang="pl": czytnik ekranu wie, jak czytać tekst -->
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
+  <!-- viewport: strona dobrze skaluje się na telefonie -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Szprycha – pracownia rowerowa</title>
+
+  <!-- CSS w osobnym pliku. ?v=4 to numer wersji: po zmianie CSS zwiększ go,
+       a przeglądarka pobierze nowy plik zamiast starego z pamięci podręcznej. -->
   <link rel="stylesheet" href="style.css?v=4">
+
+  <!-- defer: skrypt uruchomi się dopiero po zbudowaniu całej strony.
+       Na tej stronie obsługuje menu na telefonie. -->
   <script src="app.js" defer></script>
 </head>
 <body>
+
+  <!-- ================= NAGŁÓWEK: LOGO I MENU ================= -->
   <header class="site-header">
     <a class="logo" href="#">
+      <!-- Logo jako inline SVG. role="img" i aria-labelledby dają czytnikowi
+           ekranu opis z <title> (dostępność). -->
       <svg viewBox="0 0 120 64" width="72" height="38"
            role="img" aria-labelledby="logo-tytul">
         <title id="logo-tytul">Szprycha</title>
@@ -24,7 +48,12 @@
       </svg>
       <span>Szprycha</span>
     </a>
+
+    <!-- Przycisk widoczny tylko na telefonie (CSS). aria-expanded to stan
+         menu dla czytnika ekranu, a aria-controls wskazuje, czym steruje (id="menu"). -->
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <!-- Menu: linki kierują do sekcji o podanym id (#uslugi, #cennik, #kontakt) -->
     <nav class="menu" id="menu">
       <a href="#uslugi">Usługi</a>
       <a href="#cennik">Cennik</a>
@@ -33,9 +62,14 @@
   </header>
 
   <main>
+
+    <!-- ================= SEKCJA 1: USŁUGI (id="uslugi") ================= -->
     <section id="uslugi">
+
+      <!-- Powitanie: tekst z przyciskiem i statystykami oraz obrazek obok -->
       <div class="intro">
         <div class="intro__text">
+          <!-- Jeden h1 na całą stronę -->
           <h1>Pracownia Rowerowa Szprycha</h1>
           <p>Szybki serwis, uczciwe ceny i rower gotowy na kolejny sezon. Bydgoszcz.</p>
           <a class="btn" href="#cennik">Zobacz cennik</a>
@@ -45,16 +79,20 @@
             <li><strong>24 h</strong><span>typowy czas naprawy</span></li>
           </ul>
         </div>
+        <!-- alt opisuje, co jest na obrazku (dostępność i SEO) -->
         <img class="intro__img" src="rower.svg" alt="Rower na stojaku w warsztacie">
       </div>
 
       <h2>Usługi</h2>
+      <!-- Karty usług: flexbox z zawijaniem. Na szerokim ekranie obok siebie,
+           na wąskim jedna pod drugą. Każda karta to osobny <article>. -->
       <div class="cards">
         <article class="card">
           <h3>Przegląd</h3>
           <p>Hamulce, przerzutki i smarowanie łańcucha.</p>
           <p class="card__price">od 120 zł</p>
         </article>
+        <!-- card--highlight: druga klasa wyróżnia kartę (ramka i tło) -->
         <article class="card card--highlight">
           <p class="badge">Najczęściej wybierane</p>
           <h3>Przegląd generalny</h3>
@@ -69,6 +107,7 @@
       </div>
 
       <h2>Jak to działa</h2>
+      <!-- Lista numerowana. Numery w kółkach dodaje CSS (counter). -->
       <ol class="steps">
         <li><h3>Przywozisz rower</h3><p>Bez umawiania, w godzinach otwarcia.</p></li>
         <li><h3>Wyceniamy</h3><p>Przed naprawą dostajesz konkretną cenę.</p></li>
@@ -76,6 +115,7 @@
       </ol>
 
       <h2>Opinie klientów</h2>
+      <!-- figure + blockquote + figcaption: semantyczny zapis cytatu z podpisem -->
       <div class="reviews">
         <figure class="review">
           <blockquote><p>Rower jak nowy, a cena zgodna z wyceną. Polecam.</p></blockquote>
@@ -88,8 +128,13 @@
       </div>
     </section>
 
+    <!-- ================= SEKCJA 2: CENNIK (id="cennik") ================= -->
     <section id="cennik">
       <h2>Cennik</h2>
+
+      <!-- Cennik jako tabela. W tej wersji ceny są wpisane ręcznie. W index.php
+           ten sam cennik pochodzi z bazy. thead i th to nagłówki (dostępność).
+           Klasa num wyrównuje ceny do prawej. -->
       <table class="price-table">
         <thead>
           <tr><th>Usługa</th><th class="num">Cena</th></tr>
@@ -104,6 +149,7 @@
       </table>
 
       <h2>Najczęstsze pytania</h2>
+      <!-- details i summary: rozwijane pytania bez JavaScriptu -->
       <div class="faq">
         <details>
           <summary>Czy muszę się umawiać?</summary>
@@ -121,12 +167,16 @@
     </section>
   </main>
 
+  <!-- ================= STOPKA: KONTAKT (id="kontakt") =================
+       Do tego id prowadzi link "Kontakt" z menu. -->
   <footer id="kontakt">
     <h2>Kontakt</h2>
     <p>ul. Przykładowa 1, Bydgoszcz</p>
+    <!-- tel: na telefonie wybiera numer po kliknięciu, mailto: otwiera pocztę -->
     <p>Telefon: <a href="tel:+48500100200">500 100 200</a></p>
     <p>E-mail: <a href="mailto:kontakt@szprycha.pl">kontakt@szprycha.pl</a></p>
     <p>Godziny: pon–pt 10:00–18:00, sob 10:00–14:00</p>
+    <!-- &copy; to znak © -->
     <p>&copy; 2026 Szprycha</p>
   </footer>
 </body>
